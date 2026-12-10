@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Minigame: Kinh tế thị trường &amp; các quy luật</title>
+<meta name="claude:search" content="Bộ ba minigame ôn tập môn Kinh tế chính trị Mác - Lênin về thị trường, nền kinh tế thị trường và các quy luật (giá trị, cung - cầu, lưu thông tiền tệ, cạnh tranh). Gồm trắc nghiệm có câu vận dụng, đúng/sai nhanh và ghép cặp khái niệm; mỗi câu ghi số trang giáo trình. Giao diện dạng thẻ, sáng/tối.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#faf9f6;--cd:#fff;--tx:#1c1c1a;--mu:#6b6b66;--ac:#c2410c;--ok:#15803d;--no:#b91c1c;--bd:#e3e1da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161614;--cd:#222220;--tx:#f0efe9;--mu:#a3a29a;--ac:#fb923c;--ok:#4ade80;--no:#f87171;--bd:#3a3a36;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#161614;--cd:#222220;--tx:#f0efe9;--mu:#a3a29a;--ac:#fb923c;--ok:#4ade80;--no:#f87171;--bd:#3a3a36;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px 48px}h1{font-size:1.3rem;margin:0 0 4px}.sub{color:var(--mu);font-size:.9rem;margin:0 0 16px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tabs button{flex:1;min-width:140px}
+button{font:inherit;color:inherit;background:var(--cd);border:1px solid var(--bd);border-radius:10px;padding:10px 14px;cursor:pointer;text-align:left}
+button:hover{border-color:var(--ac)}.tabs .on{background:var(--ac);border-color:var(--ac);color:#fff}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:18px}
+.meta{display:flex;justify-content:space-between;color:var(--mu);font-size:.85rem;margin-bottom:10px}
+.tag{background:var(--ac);color:#fff;border-radius:6px;padding:1px 8px;font-size:.75rem;margin-left:6px}
+.q{font-weight:600;margin:0 0 12px}.opts{display:grid;gap:8px}
+.ok{border-color:var(--ok)!important;background:color-mix(in srgb,var(--ok) 15%,transparent)}.bad{border-color:var(--no)!important;background:color-mix(in srgb,var(--no) 15%,transparent)}
+.fb{margin-top:14px;padding:12px;border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 8%,transparent);border-radius:6px;font-size:.93rem}
+.src{color:var(--mu);font-size:.85rem;margin-top:6px}.nx{margin-top:12px;background:var(--ac);color:#fff;border-color:var(--ac);text-align:center}
+.big{font-size:2rem;font-weight:700;margin:6px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}.sel{border-color:var(--ac);outline:2px solid var(--ac)}.done{opacity:.6;pointer-events:none}
+.bar{height:6px;background:var(--bd);border-radius:3px;margin-bottom:14px}.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+</style></head><body><main>
+<h1>Minigame: Kinh tế thị trường và các quy luật cơ bản</h1>
+<div class="tabs" id="tabs"></div><div id="g"></div>
+<script>
+// [câu hỏi, [đáp án], index đúng, giải thích, trang, nâng cao?]
+const QUIZ=[
+['Thị trường là gì?',['Chỉ là địa điểm diễn ra mua bán như chợ, siêu thị','Tổng hòa những quan hệ kinh tế trong đó nhu cầu của các chủ thể được đáp ứng thông qua trao đổi, mua bán với sự xác định giá cả và số lượng hàng hóa, dịch vụ','Tập hợp các doanh nghiệp cùng sản xuất một loại hàng hóa','Hệ thống cơ quan nhà nước quản lý hoạt động mua bán'],1,'Chợ, siêu thị… chỉ là cấp độ cụ thể; ở cấp độ trừu tượng, thị trường là tổng thể các quan hệ kinh tế gồm cung, cầu, giá cả…','35–36'],
+['Căn cứ vào tính chất và cơ chế vận hành, thị trường được chia thành loại nào?',['Thị trường hàng hóa và thị trường dịch vụ','Thị trường trong nước và thị trường thế giới','Thị trường tự do, có điều tiết, cạnh tranh hoàn hảo, cạnh tranh không hoàn hảo (độc quyền)','Thị trường tư liệu tiêu dùng và tư liệu sản xuất'],2,'Ba đáp án còn lại lần lượt là căn cứ theo đối tượng trao đổi, phạm vi quan hệ, vai trò của yếu tố trao đổi.','36'],
+['Một xưởng may mua vải và máy may để sản xuất áo. Giao dịch này diễn ra trên loại thị trường nào (căn cứ vai trò của yếu tố trao đổi)?',['Thị trường tư liệu tiêu dùng','Thị trường thế giới','Thị trường tư liệu sản xuất','Thị trường độc quyền'],2,'Vải và máy móc là tư liệu sản xuất; còn áo bán cho người mặc là tư liệu tiêu dùng.','36',1],
+['Vai trò nào KHÔNG phải của thị trường?',['Thực hiện giá trị hàng hóa, là điều kiện, môi trường cho sản xuất phát triển','Kích thích sáng tạo, phân bổ nguồn lực hiệu quả','Gắn kết nền kinh tế thành một chỉnh thể, gắn kinh tế quốc gia với thế giới','Thay thế hoàn toàn vai trò quản lý của nhà nước'],3,'Ba vai trò: (1) thực hiện giá trị hàng hóa; (2) kích thích sáng tạo, phân bổ nguồn lực; (3) gắn kết nền kinh tế thành chỉnh thể.','37–38'],
+['Cơ chế thị trường (được A.Smith ví như “bàn tay vô hình”) về bản chất là gì?',['Hệ thống mệnh lệnh hành chính của nhà nước','Hệ thống các quan hệ mang tính tự điều chỉnh, tuân theo yêu cầu của các quy luật kinh tế','Chính sách thuế do chính phủ ban hành','Hình thức sản xuất theo kế hoạch tập trung'],1,'Đây là phương thức cơ bản để phân phối và sử dụng vốn, tài nguyên, công nghệ, sức lao động… trong nền kinh tế thị trường.','38'],
+['Theo đặc trưng phổ biến của nền kinh tế thị trường, động lực trực tiếp của các chủ thể sản xuất kinh doanh là gì?',['Mệnh lệnh của nhà nước','Chỉ tiêu kế hoạch được giao','Lợi nhuận và lợi ích kinh tế - xã hội khác','Tinh thần tương trợ cộng đồng'],2,'Giá cả hình thành theo nguyên tắc thị trường; cạnh tranh vừa là môi trường vừa là động lực thúc đẩy sản xuất kinh doanh.','39'],
+['Một nhà máy xả thải thẳng ra sông để giảm chi phí và tăng lợi nhuận. Hiện tượng này minh họa khuyết tật nào của nền kinh tế thị trường?',['Tiềm ẩn rủi ro khủng hoảng','Không tự khắc phục được suy thoái môi trường, cạn kiệt tài nguyên','Phân hóa sâu sắc trong xã hội','Thiếu động lực sáng tạo'],1,'Do mục tiêu lợi nhuận tối đa, chủ thể có thể tạo ảnh hưởng tiềm ẩn đối với tài nguyên, môi trường; thị trường không tự khắc phục được.','41',1],
+['Vì sao trong thực tế không tồn tại nền kinh tế thị trường “thuần túy”?',['Vì thị trường không có quy luật nào điều tiết','Vì khuyết tật của thị trường nên thường có sự can thiệp của nhà nước để sửa chữa thất bại của cơ chế thị trường','Vì nhà nước cấm cạnh tranh','Vì mọi quốc gia đều dùng kế hoạch hóa tập trung'],1,'Khi đó gọi là kinh tế thị trường có sự điều tiết của nhà nước hay nền kinh tế hỗn hợp.','41'],
+['Quy luật giá trị yêu cầu sản xuất và trao đổi hàng hóa phải dựa trên cơ sở nào?',['Hao phí lao động cá biệt của từng người sản xuất','Mức lợi nhuận người bán mong muốn','Hao phí lao động xã hội cần thiết, trao đổi theo nguyên tắc ngang giá','Lượng tiền do nhà nước phát hành'],2,'Người sản xuất phải hạ hao phí lao động cá biệt xuống nhỏ hơn hoặc bằng hao phí lao động xã hội cần thiết.','42'],
+['Giá cà phê tăng cao, nhiều hộ nông dân chuyển đất sang trồng cà phê. Đây là tác động nào của quy luật giá trị?',['Kích thích cải tiến kỹ thuật','Phân hóa giàu nghèo tự nhiên','Điều tiết sản xuất và lưu thông hàng hóa','Triệt tiêu cạnh tranh'],2,'Tư liệu sản xuất và sức lao động tự phát dịch chuyển vào ngành có giá cả cao.','42',1],
+['Tổng giá cả hàng hóa đưa vào lưu thông là 600 nghìn tỷ đồng; mỗi đồng tiền trung bình quay 4 vòng/năm. Theo M = P.Q / V, lượng tiền cần thiết cho lưu thông là bao nhiêu?',['2.400 nghìn tỷ đồng','150 nghìn tỷ đồng','600 nghìn tỷ đồng','24 nghìn tỷ đồng'],1,'M = 600 : 4 = 150. M tỷ lệ thuận với tổng giá cả hàng hóa và tỷ lệ nghịch với số vòng quay của tiền.','44',1],
+['Doanh nghiệp A rút vốn khỏi ngành dệt may để đầu tư năng lượng tái tạo vì lợi nhuận cao hơn. Đây là hình thức cạnh tranh nào?',['Cạnh tranh không lành mạnh','Cạnh tranh trong nội bộ ngành','Cạnh tranh giữa các ngành','Không phải cạnh tranh'],2,'Cạnh tranh giữa các ngành nhằm tìm nơi đầu tư có lợi nhất, biện pháp là tự do di chuyển nguồn lực giữa các ngành.','46',1],
+['Tác động nào KHÔNG phải tác động tích cực của cạnh tranh theo giáo trình?',['Thúc đẩy phát triển lực lượng sản xuất','Thúc đẩy nền kinh tế thị trường phát triển','Điều chỉnh linh hoạt việc phân bổ các nguồn lực','Làm tổn hại phúc lợi xã hội'],3,'Bốn tác động tích cực gồm ba ý đầu và thúc đẩy năng lực thỏa mãn nhu cầu xã hội. Tổn hại phúc lợi là tác động tiêu cực.','46–48'],
+['Một công ty gom đất rồi bỏ không, không đưa vào sản xuất để giành ưu thế. Đây là tác động tiêu cực nào của cạnh tranh không lành mạnh?',['Gây tổn hại môi trường kinh doanh','Làm tăng năng suất lao động','Gây lãng phí nguồn lực xã hội','Hình thành giá trị thị trường'],2,'Chiếm giữ nguồn lực mà không phát huy vai trò của nó trong sản xuất kinh doanh là gây lãng phí nguồn lực xã hội.','48',1]
+];
+const TF=[
+['Thị trường chỉ tồn tại ở dạng cụ thể như chợ, siêu thị, cửa hàng.',1,'Thị trường còn được nhận diện ở cấp độ trừu tượng: tổng thể các quan hệ kinh tế gồm cung, cầu, giá cả…','36'],
+['Cơ chế thị trường là phương thức cơ bản để phân phối và sử dụng các nguồn vốn, tài nguyên, công nghệ, sức lao động trong nền kinh tế thị trường.',0,'Đúng theo giáo trình.','38'],
+['Sự hình thành kinh tế thị trường là kết quả ý chí chủ quan của nhà nước.',1,'Sự hình thành là khách quan trong lịch sử, đi từ kinh tế tự nhiên, kinh tế hàng hóa đến kinh tế thị trường.','38'],
+['Trong nền kinh tế thị trường, các chủ thể kinh tế bình đẳng trước pháp luật.',0,'Đây là một phần của đặc trưng thứ nhất: đa dạng chủ thể, nhiều hình thức sở hữu.','38–39'],
+['Nền kinh tế thị trường tự khắc phục được suy thoái môi trường nhờ cạnh tranh.',1,'Giáo trình nêu đây là khuyết tật mà thị trường không tự khắc phục được.','41'],
+['Theo quy luật giá trị, hàng hóa được trao đổi theo hao phí lao động cá biệt của người bán.',1,'Trao đổi theo giá trị xã hội, trên cơ sở hao phí lao động xã hội cần thiết.','42'],
+['Khi cung lớn hơn cầu thì giá cả thấp hơn giá trị; khi cung nhỏ hơn cầu thì giá cả cao hơn giá trị.',0,'Cung bằng cầu thì giá cả bằng giá trị.','43–44'],
+['Lượng tiền cần thiết cho lưu thông tỷ lệ thuận với tốc độ lưu thông của đồng tiền.',1,'Tỷ lệ thuận với tổng giá cả hàng hóa, tỷ lệ nghịch với tốc độ lưu thông (M = P.Q / V).','44'],
+['Người sản xuất có giá trị cá biệt nhỏ hơn giá trị xã hội sẽ thu được nhiều lợi nhuận hơn.',0,'Ngược lại, giá trị cá biệt lớn hơn giá trị xã hội sẽ gặp bất lợi hoặc thua lỗ.','43'],
+['Nhà nước có thể in và phát hành tiền giấy tùy ý mà không ảnh hưởng đến giá cả.',1,'Phát hành quá nhiều làm đồng tiền mất giá, giá hàng hóa tăng và dẫn đến lạm phát.','45']
+].map(t=>[t[0],['Đúng','Sai'],t[1],t[2],t[3]]);
+const PAIRS=[
+['Cơ chế thị trường','Hệ thống các quan hệ mang tính tự điều chỉnh, tuân theo yêu cầu của các quy luật kinh tế','38'],
+['Quy luật giá trị','Yêu cầu sản xuất và trao đổi hàng hóa dựa trên hao phí lao động xã hội cần thiết','42'],
+['Quy luật cung - cầu','Điều tiết quan hệ giữa cung (bên bán) và cầu (bên mua) hàng hóa trên thị trường','43'],
+['Quy luật lưu thông tiền tệ','Lượng tiền cho lưu thông phải căn cứ trên yêu cầu của lưu thông hàng hóa và dịch vụ','44'],
+['Cạnh tranh nội bộ ngành','Giữa các chủ thể kinh doanh cùng ngành hàng hóa; kết quả là hình thành giá trị thị trường','45–46'],
+['Cạnh tranh giữa các ngành','Tìm nơi đầu tư có lợi nhất, thông qua tự do di chuyển nguồn lực giữa các ngành','46']
+];
+const NAMES={quiz:'1. Trắc nghiệm',tf:'2. Đúng hay Sai',mt:'3. Ghép cặp'};
+const $=s=>document.querySelector(s),sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let cur='quiz',S={};
+function tabs(){$('#tabs').innerHTML=Object.keys(NAMES).map(k=>`<button class="${k==cur?'on':''}" onclick="go('${k}')">${NAMES[k]}</button>`).join('')}
+function go(k){cur=k;S[k]=null;tabs();draw()}
+function draw(){cur=='mt'?mt():mc(cur)}
+function mc(k){
+ if(!S[k])S[k]={d:sh(k=='quiz'?QUIZ:TF).map(x=>({x,o:sh(x[1].map((t,i)=>i))})),i:0,s:0,a:false};
+ const s=S[k],g=$('#g');
+ if(s.i>=s.d.length){g.innerHTML=`<div class="card"><div class="meta">Kết thúc</div><div class="big">${s.s}/${s.d.length}</div><p>${s.s>=s.d.length*.8?'Rất tốt! Bạn nắm chắc phần này.':'Hãy xem lại các trang được ghi trong phần giải thích rồi chơi lại nhé.'}</p><button class="nx" onclick="go('${k}')">Chơi lại</button></div>`;return}
+ const {x,o}=s.d[s.i];
+ g.innerHTML=`<div class="card"><div class="bar"><i style="width:${s.i/s.d.length*100}%"></i></div><div class="meta"><span>Câu ${s.i+1}/${s.d.length}${x[5]?'<span class="tag">Nâng cao</span>':''}</span><span>Điểm: ${s.s}</span></div><p class="q">${x[0]}</p><div class="opts">${o.map(i=>`<button data-i="${i}" onclick="ans('${k}',${i})">${x[1][i]}</button>`).join('')}</div><div id="fb"></div></div>`}
+function ans(k,i){const s=S[k];if(s.a)return;s.a=true;const x=s.d[s.i].x,r=i==x[2];if(r)s.s++;
+ document.querySelectorAll('.opts button').forEach(b=>{const n=+b.dataset.i;if(n==x[2])b.classList.add('ok');else if(n==i)b.classList.add('bad')});
+ $('#fb').innerHTML=`<div class="fb"><b>${r?'Chính xác!':'Chưa đúng.'}</b> ${x[3]}<div class="src">Nguồn: Giáo trình, tr. ${x[4]}</div></div><button class="nx" style="width:100%" onclick="nx('${k}')">Tiếp theo</button>`}
+function nx(k){S[k].i++;S[k].a=false;mc(k)}
+function mt(){
+ if(!S.mt)S.mt={r:sh(PAIRS.map((p,i)=>i)),sel:null,ok:new Set(),err:0};
+ const s=S.mt,g=$('#g'),n=PAIRS.length;
+ const L=PAIRS.map((p,i)=>`<button class="${s.ok.has(i)?'ok done':''} ${s.sel===i?'sel':''}" onclick="pl(${i})">${p[0]}${s.ok.has(i)?`<div class="src">tr. ${p[2]}</div>`:''}</button>`).join('');
+ const R=s.r.map(i=>`<button class="${s.ok.has(i)?'ok done':''}" onclick="pr(${i})">${PAIRS[i][1]}</button>`).join('');
+ g.innerHTML=`<div class="card"><div class="meta"><span>Chọn khái niệm bên trái, rồi chọn định nghĩa tương ứng bên phải</span><span>Lỗi: ${s.err}</span></div><div class="grid"><div class="opts">${L}</div><div class="opts">${R}</div></div>${s.ok.size==n?`<div class="fb"><b>Hoàn thành!</b> Số lần ghép sai: ${s.err}. Số trang đã hiện cạnh từng khái niệm để bạn đối chiếu giáo trình.</div><button class="nx" style="width:100%" onclick="go('mt')">Chơi lại</button>`:''}</div>`}
+function pl(i){S.mt.sel=i;mt()}
+function pr(i){const s=S.mt;if(s.sel===null)return;if(s.sel===i)s.ok.add(i);else s.err++;s.sel=null;mt()}
+tabs();draw();
+</script></main></body></html>
